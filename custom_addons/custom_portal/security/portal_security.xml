@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!--
+        Portal Security Rules
+        Ensure customers can only see their own data.
+    -->
+
+    <!-- Sale Order: portal users can only read their own orders -->
+    <record id="portal_sale_order_rule" model="ir.rule">
+        <field name="name">Sale Order: Portal users see own orders</field>
+        <field name="model_id" ref="sale.model_sale_order"/>
+        <field name="domain_force">
+            [('partner_id', '=', user.partner_id.id)]
+        </field>
+        <field name="groups" eval="[(4, ref('base.group_portal'))]"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="False"/>
+        <field name="perm_create" eval="False"/>
+        <field name="perm_unlink" eval="False"/>
+    </record>
+
+    <!-- Account Move (Invoice): portal users can only read their own invoices -->
+    <record id="portal_invoice_rule" model="ir.rule">
+        <field name="name">Account Move: Portal users see own invoices</field>
+        <field name="model_id" ref="account.model_account_move"/>
+        <field name="domain_force">
+            ['|',
+             ('partner_id', '=', user.partner_id.id),
+             ('partner_id', 'child_of', user.partner_id.id)]
+        </field>
+        <field name="groups" eval="[(4, ref('base.group_portal'))]"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="False"/>
+        <field name="perm_create" eval="False"/>
+        <field name="perm_unlink" eval="False"/>
+    </record>
+
+    <!-- Stock Picking: portal users can only read their own pickings -->
+    <record id="portal_stock_picking_rule" model="ir.rule">
+        <field name="name">Stock Picking: Portal users see own deliveries</field>
+        <field name="model_id" ref="stock.model_stock_picking"/>
+        <field name="domain_force">
+            [('partner_id', '=', user.partner_id.id)]
+        </field>
+        <field name="groups" eval="[(4, ref('base.group_portal'))]"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="False"/>
+        <field name="perm_create" eval="False"/>
+        <field name="perm_unlink" eval="False"/>
+    </record>
+
+    <!-- Product View History: users see only their own history -->
+    <record id="product_view_history_user_rule" model="ir.rule">
+        <field name="name">Product View History: Users see own history</field>
+        <field name="model_id" ref="custom_portal.model_product_view_history"/>
+        <field name="domain_force">
+            [('partner_id', '=', user.partner_id.id)]
+        </field>
+        <field name="groups" eval="[(4, ref('base.group_portal'))]"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="False"/>
+        <field name="perm_create" eval="True"/>
+        <field name="perm_unlink" eval="False"/>
+    </record>
+</odoo>

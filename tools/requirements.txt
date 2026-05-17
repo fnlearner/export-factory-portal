@@ -1,0 +1,13 @@
+# =============================================================================
+# Requirements for import tool and performance testing
+# =============================================================================
+
+# Excel processing (product import script)
+openpyxl>=3.1.0
+pandas>=2.0.0
+
+# HTTP requests (used by product_image_url Odoo module)
+requests>=2.31.0
+
+# Performance testing
+locust>=2.20.0

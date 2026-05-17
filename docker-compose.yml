@@ -1,0 +1,51 @@
+# docker-compose.yml — Development (Local PostgreSQL)
+# =============================================================================
+# Default development environment with local PostgreSQL.
+#
+# Usage:
+#   docker compose up -d              # Start local dev
+#   docker compose down               # Stop
+#
+# For Neon (cloud DB), use:
+#   docker compose -f docker-compose.yml -f docker-compose.neon.yml up -d
+# =============================================================================
+
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: odoo-db
+    environment:
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-odoo_dev_2026}
+      POSTGRES_USER: ${DB_USER:-odoo}
+      POSTGRES_DB: postgres
+    volumes:
+      - db_data:/var/lib/postgresql/data
+    ports:
+      - "${DB_PORT:-5432}:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER:-odoo}"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  odoo:
+    image: odoo:18
+    container_name: odoo
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      HOST: db
+      USER: ${DB_USER:-odoo}
+      PASSWORD: ${DB_PASSWORD:-odoo_dev_2026}
+    volumes:
+      - odoo_data:/var/lib/odoo
+      - ./custom_addons:/mnt/extra-addons
+      - ./config:/etc/odoo
+    ports:
+      - "${ODOO_PORT:-8069}:8069"
+    restart: unless-stopped
+
+volumes:
+  db_data:
+  odoo_data:

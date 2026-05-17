@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!--
+        Override the website shop product list item to use external image URL
+        when image_url_raw is set, falling back to the standard Odoo image.
+    -->
+
+    <!-- Product List (Shop page) -->
+    <template id="products_item_image_url" inherit_id="website_sale.products_item">
+        <xpath expr="//img[hasclass('img') and hasclass('img-fluid') and hasclass('o_product_img')]" position="replace">
+            <t t-if="product.product_variant_id.image_url_raw">
+                <img t-att-src="product.product_variant_id.image_url_raw"
+                     class="img img-fluid o_product_img"
+                     t-att-alt="product.name"
+                     loading="lazy"/>
+            </t>
+            <t t-elif="product.image_url_raw">
+                <img t-att-src="product.image_url_raw"
+                     class="img img-fluid o_product_img"
+                     t-att-alt="product.name"
+                     loading="lazy"/>
+            </t>
+            <t t-else="">
+                <img t-att-src="product.image_1920"
+                     class="img img-fluid o_product_img"
+                     t-att-alt="product.name"
+                     loading="lazy"/>
+            </t>
+        </xpath>
+    </template>
+
+    <!-- Product Detail Page — Main image -->
+    <template id="product_image_url_detail" inherit_id="website_sale.product">
+        <xpath expr="//div[hasclass('o_carousel_product')]//img[hasclass('js_product_img')]" position="replace">
+            <t t-if="product.product_variant_id.image_url_raw">
+                <img t-att-src="product.product_variant_id.image_url_raw"
+                     class="js_product_img img img-fluid"
+                     t-att-alt="product.name"
+                     itemprop="image"/>
+            </t>
+            <t t-elif="product.image_url_raw">
+                <img t-att-src="product.image_url_raw"
+                     class="js_product_img img img-fluid"
+                     t-att-alt="product.name"
+                     itemprop="image"/>
+            </t>
+            <t t-else="">
+                <img t-att-src="product.image_1920"
+                     class="js_product_img img img-fluid"
+                     t-att-alt="product.name"
+                     itemprop="image"/>
+            </t>
+        </xpath>
+    </template>
+
+    <!-- Product Detail Page — Variant image (when variant changes) -->
+    <template id="product_image_variant_url" inherit_id="website_sale.product">
+        <xpath expr="//span[@t-esc='variant_id']" position="replace">
+            <t t-if="variant_id.image_url_raw">
+                <img t-att-src="variant_id.image_url_raw"
+                     class="js_variant_img img img-fluid"
+                     t-att-alt="product.name"/>
+                <span class="d-none" t-esc="variant_id.id"/>
+            </t>
+            <t t-else="">
+                <img t-att-src="variant_id.image_1920"
+                     class="js_variant_img img img-fluid"
+                     t-att-alt="product.name"/>
+                <span class="d-none" t-esc="variant_id.id"/>
+            </t>
+        </xpath>
+    </template>
+</odoo>

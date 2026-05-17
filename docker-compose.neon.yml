@@ -1,0 +1,27 @@
+# docker-compose.neon.yml — Neon (Cloud PostgreSQL) Override
+# =============================================================================
+# Override for using Neon cloud database. Apply on top of docker-compose.yml.
+#
+# Prerequisites:
+#   1. Neon project: https://console.neon.tech/app/projects/wild-water-77527947
+#   2. NEON_* values filled in .env
+#   3. Extensions enabled: pg_trgm, unaccent, uuid-ossp
+#   4. Database initialized (run scripts/init-neon.sh or import from local)
+#
+# Usage:
+#   docker compose -f docker-compose.yml -f docker-compose.neon.yml up -d
+# =============================================================================
+
+services:
+  db:
+    # Scale to 0 — we don't need local PostgreSQL
+    profiles: [disabled]
+
+  odoo:
+    depends_on: []
+    environment:
+      HOST: ${NEON_DB_HOST}
+      PORT: ${NEON_DB_PORT:-5432}
+      USER: ${NEON_DB_USER}
+      PASSWORD: ${NEON_DB_PASSWORD}
+    restart: unless-stopped

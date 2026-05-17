@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Add image_url_raw field to product template form view -->
+    <record id="view_product_template_form_image_url" model="ir.ui.view">
+        <field name="name">product.template.form.image.url</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="product.product_template_form_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='image_1920']" position="after">
+                <field name="image_url_raw"
+                       placeholder="https://oss.example.com/products/item001.jpg"
+                       attrs="{'invisible': [('id', '=', False)]}"/>
+                <div class="oe_button_box" name="image_url_button_box" attrs="{'invisible': [('image_url_raw', '=', False)]}">
+                    <button name="action_download_image"
+                            string="Download Image from URL"
+                            type="object"
+                            class="oe_stat_button btn-warning"
+                            icon="fa-download"
+                            help="Download the image from the external URL and save it locally"/>
+                </div>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Add image_url_raw field to product variant form view -->
+    <record id="view_product_variant_image_url" model="ir.ui.view">
+        <field name="name">product.variant.form.image.url</field>
+        <field name="model">product.product</field>
+        <field name="inherit_id" ref="product.product_variant_easy_edit_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='image_1920']" position="after">
+                <field name="image_url_raw"
+                       placeholder="https://oss.example.com/products/item001-red.jpg"
+                       attrs="{'invisible': [('id', '=', False)]}"/>
+                <div class="oe_button_box" name="image_url_button_box" attrs="{'invisible': [('image_url_raw', '=', False)]}">
+                    <button name="action_download_image"
+                            string="Download Image from URL"
+                            type="object"
+                            class="oe_stat_button btn-warning"
+                            icon="fa-download"/>
+                </div>
+            </xpath>
+        </field>
+    </record>
+</odoo>

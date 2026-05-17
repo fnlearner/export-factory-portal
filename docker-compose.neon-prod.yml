@@ -1,0 +1,31 @@
+# docker-compose.neon-prod.yml — Production + Neon Override
+# =============================================================================
+# Production with Neon cloud database + Nginx + SSL.
+#
+# Usage:
+#   docker compose -f docker-compose.prod.yml -f docker-compose.neon-prod.yml up -d
+# =============================================================================
+
+services:
+  db:
+    profiles: [disabled]
+
+  odoo:
+    depends_on: []
+    environment:
+      HOST: ${NEON_DB_HOST}
+      PORT: ${NEON_DB_PORT:-5432}
+      USER: ${NEON_DB_USER}
+      PASSWORD: ${NEON_DB_PASSWORD}
+    command: >
+      --load-language=en_US
+      --without-demo=all
+      --db_host=${NEON_DB_HOST}
+      --db_port=${NEON_DB_PORT:-5432}
+      --db_user=${NEON_DB_USER}
+      --db_password=${NEON_DB_PASSWORD}
+      --database=${NEON_DB_NAME:-neondb}
+      --db_sslmode=require
+    networks:
+      - backend
+    restart: always

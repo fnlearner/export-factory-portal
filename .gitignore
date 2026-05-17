@@ -1,0 +1,43 @@
+# =============================================================================
+# Git Ignore
+# =============================================================================
+
+# Environment
+.env
+!.env.example
+
+# Supabase CLI (if used locally)
+.supabase/
+
+# Neon CLI (if used locally)
+.neon/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Docker volumes (local data)
+backups/
+db_data/
+odoo_data/
+certbot/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+.eggs/
+venv/
+.env.local
+
+# Odoo
+*.pyc
+*.log
